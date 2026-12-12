@@ -77,46 +77,44 @@ Le modèle comporte **6 entités** : `Patient`, `Secrétaire`, `Département`, `
 1. **Cloner le dépôt** dans le dossier `htdocs` de XAMPP :
    ```bash
    cd C:/xampp/htdocs
-   git clone [URL_DU_DEPOT] e-rendez-vous
+   git clone https://github.com/walaealami3-byte/e-rendez-vous.git e-rendez-vous
    ```
 2. **Démarrer** Apache et MySQL depuis le panneau de contrôle XAMPP.
-3. **Créer la base de données** : ouvrir [phpMyAdmin](http://localhost/phpmyadmin), créer une base `[NOM_DE_LA_BASE]`, puis l'importer depuis `[CHEMIN]/[FICHIER].sql`.
-4. **Configurer la connexion** à la base dans `[FICHIER_DE_CONNEXION]` :
+3. **Créer la base de données** : ouvrir [phpMyAdmin](http://localhost/phpmyadmin), créer une base `e_rendezvous`, puis l'importer depuis le fichier `e_rendezvous.sql` (onglet *Importer*).
+4. **Vérifier la connexion** à la base dans `config/db.php` :
    ```php
-   $pdo = new PDO(
-       'mysql:host=localhost;dbname=[NOM_DE_LA_BASE];charset=utf8mb4',
-       'root',   // utilisateur
-       ''        // mot de passe (vide par défaut sous XAMPP)
-   );
+   $host   = "localhost";
+   $dbname = "e_rendezvous";
+   $user   = "root";
+   $pass   = "";   // mot de passe vide par défaut sous XAMPP
    ```
-5. **Ouvrir** l'application : [http://localhost/e-rendez-vous/](http://localhost/e-rendez-vous/)
+5. **Ouvrir** l'application : [http://localhost/e-rendez-vous/index1.html](http://localhost/e-rendez-vous/index1.html)
 
-### Comptes de test
-
-Les données fournies sont **fictives**.
-
-| Profil | Identifiant | Mot de passe |
-|---|---|---|
-| Patient | `[à compléter]` | `[à compléter]` |
-| Secrétaire | `[à compléter]` | `[à compléter]` |
-| Médecin | `[à compléter]` | `[à compléter]` |
+Un nouveau patient peut créer son compte depuis la page d'inscription. Les données de la base fournie sont **fictives**.
 
 ---
 
 ## Structure du projet
 
-> À adapter à l'arborescence réelle du dépôt.
-
 ```
 e-rendez-vous/
-├── index.php              # Page d'accueil
-├── [pages patient]
-├── [pages secrétaire]
-├── [pages médecin]
-├── config/                # Connexion à la base
-├── assets/                # CSS, JavaScript, images
-├── database/              # Script SQL de la base
-└── docs/                  # Rapport, diagrammes, captures d'écran
+├── index1.html              # Page d'accueil
+├── style1.css               # Feuille de style
+├── inscription.php          # Inscription patient
+├── connexion.php            # Connexion patient
+├── connexion-med.php        # Connexion médecin
+├── connexion-secret.php     # Connexion secrétaire
+├── deconnexion.php          # Déconnexion
+├── dashboard_patient.php    # Espace patient
+├── reserverRDV.php          # Réservation en 3 étapes
+├── mes_rendezvous.php       # Suivi des rendez-vous du patient
+├── profil.php               # Profil du patient
+├── dashboard-secret.php     # Espace secrétaire
+├── dashboard-med.php        # Espace médecin (planning)
+├── fonctions_creneau.php    # Algorithme de recherche de créneau libre
+├── config/
+│   └── db.php               # Connexion à la base de données
+└── e_rendezvous.sql         # Script de la base de données
 ```
 
 ---
