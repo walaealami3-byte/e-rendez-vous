@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHU — Centre Hospitalier Universitaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --frame-blue: #5b67e6;
+    --indigo: #6d6bf5;
+    --indigo-dark: #4c4ad6;
+    --navy: #16305c;
+    --gray-text: #5a6b8a;
+    --card-bg: #eef3fc;
+    --border: #dfe6f5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--frame-blue);
+    color: var(--navy);
+  }
+
+  h1, h2, h3 { font-family: "Outfit", "Segoe UI", Arial, sans-serif; }
+  a { text-decoration: none; }
+
+  /* ---------- Carte principale (nav + hero) ---------- */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    margin: 18px;
+    border-radius: 32px;
+    background: linear-gradient(150deg, var(--card-bg) 0%, #ffffff 65%);
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 2px dashed rgba(93,103,230,0.15);
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    bottom: -100px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,107,245,0.12) 0%, rgba(109,107,245,0) 70%);
+  }
+
+  nav.topnav {
+    position: relative;
+    z-index: 100; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 50px;
+}
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  .logo .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+  }
+
+  .nav-links a {
+    color: var(--navy);
+    font-size: 14.5px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-dropdown > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 14.5px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .nav-dropdown:hover > span { opacity: 1; }
+  .nav-dropdown .chevron {
+    font-size: 10px;
+    transition: transform 0.15s;
+  }
+  .nav-dropdown.open .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(22,48,92,0.12);
+    min-width: 200px;
+    padding: 8px;
+    margin-top: 10px;
+    display: none;
+    z-index: 50;
+  }
+  .nav-dropdown.open .dropdown-menu {
+    display: block;
+  }
+  .dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--navy) !important;
+    opacity: 1 !important;
+  }
+  .dropdown-menu a:hover {
+    background: var(--card-bg);
+  }
+
+  .btn-pill {
+    background: var(--indigo);
+    color: white;
+    padding: 13px 26px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .btn-pill:hover { background: var(--indigo-dark); }
+
+  .btn-pill-outline {
+    background: transparent;
+    border: 2px solid var(--indigo);
+    color: var(--indigo-dark);
+  }
+
+  /* ---------- Hero content ---------- */
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 20px 50px 70px;
+  }
+
+  .hero-photo {
+    flex: 0 0 46%;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 30px 30px 30px 150px;
+    display: block;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-text h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    color: var(--gray-text);
+    max-width: 440px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  .hero-actions { display: flex; gap: 16px; }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    background: white;
+    padding: 34px 20px;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-family: "Outfit"; font-size: 30px; font-weight: 800; color: var(--indigo-dark); }
+  .stat .label { font-size: 13px; color: var(--gray-text); margin-top: 4px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 80px 40px; max-width: 1180px; margin: 0 auto; }
+  body > section, body > div { background: white; }
+
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 50px; }
+  .section-head .eyebrow { color: var(--indigo-dark); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .section-head h2 { font-size: 32px; font-weight: 700; margin-top: 10px; color: var(--navy); }
+  .section-head p { color: var(--gray-text); margin-top: 12px; font-size: 15px; }
+
+  .specialites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+  }
+
+  .specialite-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .specialite-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(93,103,230,0.12); }
+
+  .specialite-card .icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .specialite-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--navy); }
+  .specialite-card p { font-size: 13px; color: var(--gray-text); }
+
+  .parcours {
+    background: var(--navy);
+    color: white;
+    border-radius: 28px;
+    padding: 60px 50px;
+  }
+  .parcours .section-head h2 { color: white; }
+  .parcours .section-head p { color: #b6c2e0; }
+  .parcours .section-head .eyebrow { color: #9ba8f7; }
+
+  .parcours-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+  .parcours-step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 30px 24px;
+  }
+  .parcours-step .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--indigo);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-family: "Outfit"; margin-bottom: 18px;
+  }
+  .parcours-step h3 { font-size: 17px; margin-bottom: 8px; }
+  .parcours-step p { font-size: 13.5px; color: #c9d3ee; }
+
+  .medecins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+  }
+  .medecin-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 22px;
+  }
+  .medecin-card .photo {
+    height: 180px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: var(--card-bg);
+  }
+  .medecin-card h3 { font-size: 16px; margin: 18px 0 4px; color: var(--navy); }
+  .medecin-card .spec { color: var(--indigo-dark); font-size: 13px; font-weight: 600; }
+  .medecin-card p.desc { color: var(--gray-text); font-size: 12.5px; margin-top: 8px; padding: 0 18px; }
+
+  .cta-final {
+    background: linear-gradient(120deg, var(--indigo), var(--indigo-dark));
+    border-radius: 28px;
+    padding: 60px;
+    text-align: center;
+    color: white;
+  }
+  .cta-final h2 { font-size: 28px; margin-bottom: 14px; }
+  .cta-final p { color: #dfe2ff; margin-bottom: 26px; }
+
+  footer {
+    background: var(--navy);
+    color: #b7c2e0;
+    padding: 50px 40px 30px;
+  }
+  .footer-grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px;
+  }
+  .footer-grid h4 { color: white; font-size: 14px; margin-bottom: 14px; }
+  .footer-grid p, .footer-grid a { display: block; color: #b7c2e0; font-size: 13px; margin-bottom: 8px; }
+  .footer-bottom {
+    max-width: 1180px; margin: 30px auto 0; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12.5px; color: #7f8db0; text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-inner { flex-direction: column; }
+    .hero-photo { flex: 1 1 auto; width: 100%; }
+    .hero-text h1 { font-size: 30px; }
+    .parcours-steps { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 20px; }
+    .stats { gap: 30px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-card">
+  <nav class="topnav">
+    <div class="logo">
+      <div class="mark">♥</div>
+      CHU — E-Rendez-vous
+    </div>
+    <div class="nav-links">
+      <a href="#accueil">Accueil</a> 
+      <a href="#specialites">Nos services</a>
+      <a href="#medecins">Nos médecins</a>
+      <a href="#contact">À propos</a>
+      <div class="nav-dropdown" id="nav-dropdown-personnel">
+        <span onclick="toggleDropdown(event)">Espace personnel <span class="chevron">▾</span></span>
+        <div class="dropdown-menu">
+          <a href="connexion-secret.php">Espace secrétaire</a>
+          <a href="connexion-med.php">Espace médecin</a>
+        </div>
+      </div>
+    </div>
+    <a href="connexion.php" class="btn-pill">Se connecter</a>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-photo">
+      <img src="https://www.chesshealthsolutions.com/wp-content/uploads/2023/10/iStock-1473559425.jpg" alt="Matériel médical">
+    </div>
+    <div class="hero-text">
+      <h1>Des soins médicaux d'exception pour vous</h1>
+      <p>Rien n'est plus important que votre santé. Ensemble, nous œuvrons pour une communauté en meilleure santé.</p>
+      <div class="hero-actions">
+        <a href="reserverRDV.php" class="btn-pill">Prendre rendez-vous</a>
+        <a href="#specialites" class="btn-pill btn-pill-outline">Voir nos spécialités</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">3</div><div class="label">Départements</div></div>
+  <div class="stat"><div class="num">6</div><div class="label">Médecins</div></div>
+  <div class="stat"><div class="num">100%</div><div class="label">Réservation en ligne</div></div>
+  <div class="stat"><div class="num">24/7</div><div class="label">Prise de RDV disponible</div></div>
+</div>
+
+<section id="specialites">
+  <div class="section-head">
+    <span class="eyebrow">Nos services</span>
+    <h2>Des spécialités pour chaque besoin</h2>
+    <p>Choisissez le département qui correspond à votre besoin pour commencer votre réservation.</p>
+  </div>
+  <div class="specialites-grid">
+    <div class="specialite-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHOUxdKN_pzFnX7Yu8X4T1iAV-5KOiZr5wrv_f7vaEhjviqTErV9T_Tqc&s=10"
+           alt="Cardiologie"
+           style="width:46px; height:46px; border-radius:12px; object-fit:cover; margin-bottom:16px; display:block;">
+      <h3>Cardiologie</h3>
+      <p>Cardiologie interventionnelle, Rythmologie.</p>
+    </div>
+    <div class="specialite-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp6Sh18yr_Nu_7RyNm7bZ-i3T0Tj48tlBLuVpJxYQfBjECH99scbeLfvk&s=10"
+           alt="Pédiatrie"
+           style="width:46px; height:46px; border-radius:12px; object-fit:cover; margin-bottom:16px; display:block;">
+      <h3>Pédiatrie</h3>
+      <p>Pédiatrie générale, Néonatologie.</p>
+    </div>
+    <div class="specialite-card">
+      <img src="https://www.chmouscron.be/sites/default/files/styles/banner_page/public/2021-08/AdobeStock_278216501.jpg?h=d72fefe4&itok=P78nTJCD"
+           alt="Gynécologie"
+           style="width:46px; height:46px; border-radius:12px; object-fit:cover; margin-bottom:16px; display:block;">
+      <h3>Gynécologie</h3>
+      <p>Gynécologie obstétrique, Suivi de grossesse.</p>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="parcours">
+    <div class="section-head">
+      <span class="eyebrow">Simple et rapide</span>
+      <h2>Votre rendez-vous en 3 étapes</h2>
+      <p>Un parcours pensé pour vous faire gagner du temps.</p>
+    </div>
+    <div class="parcours-steps">
+      <div class="parcours-step">
+        <div class="step-num">1</div>
+        <h3>Choisissez le service</h3>
+        <p>Sélectionnez le département puis la spécialité qui correspond à votre besoin.</p>
+      </div>
+      <div class="parcours-step">
+        <div class="step-num">2</div>
+        <h3>Choisissez votre médecin et créneau</h3>
+        <p>Consultez les médecins disponibles et sélectionnez une date et une heure libres.</p>
+      </div>
+      <div class="parcours-step">
+        <div class="step-num">3</div>
+        <h3>Renseignez vos informations</h3>
+        <p>Confirmez votre identité, votre demande est transmise à la secrétaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="medecins">
+  <div class="section-head">
+    <span class="eyebrow">Notre équipe</span>
+    <h2>Quelques-uns de nos médecins</h2>
+    <p>Des praticiens expérimentés, disponibles pour vous accompagner.</p>
+  </div>
+  <div class="medecins-grid">
+    <div class="medecin-card">
+      <h3>Dr. Karim Bennani</h3>
+      <div class="spec">Cardiologie</div>
+      <p class="desc">15 ans d'expérience en cardiologie interventionnelle.</p>
+    </div>
+    <div class="medecin-card">
+      <h3>Dr. Salma Idrissi</h3>
+      <div class="spec">Pédiatrie</div>
+      <p class="desc">Spécialiste en suivi des nourrissons et jeunes enfants.</p>
+    </div>
+    <div class="medecin-card">
+      <h3>Dr. Nadia Chraibi</h3>
+      <div class="spec">Gynécologie</div>
+      <p class="desc">Accompagnement personnalisé de la grossesse.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-final">
+    <h2>Prêt à prendre votre rendez-vous ?</h2>
+    <p>Ça prend moins de 3 minutes.</p>
+    <a href="reserverRDV.php" class="btn-pill" style="background:white; color:var(--indigo-dark);">Réserver maintenant →</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>CHU — Centre Hospitalier Universitaire</h4>
+      <p>Avenue Hassan II, Fès, Maroc</p>
+      <p>contact@chu-fes.ma</p>
+      <p>+212 5 35 00 00 00</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="#specialites">Spécialités</a>
+      <a href="#medecins">Médecins</a>
+      <a href="#parcours">Comment ça marche</a>
+    </div>
+    <div>
+      <h4>Patients</h4>
+      <a href="reserverRDV.php">Prendre rendez-vous</a>
+      <a href="connexion.php">Se connecter</a>
+      <a href="inscription.php">Créer un compte</a>
+    </div>
+    <div>
+      <h4>Personnel</h4>
+      <a href="#">Espace secrétaire</a>
+      <a href="connexion-med.php">Espace médecin</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 CHU e-rendez-vous 
+  </div>
+</footer>
+
+<script>
+  function toggleDropdown(event) {
+    event.stopPropagation();
+    document.getElementById("nav-dropdown-personnel").classList.toggle("open");
+  }
+
+  // Ferme le menu si on clique n'importe où ailleurs sur la page
+  document.addEventListener("click", function() {
+    document.getElementById("nav-dropdown-personnel").classList.remove("open");
+  });
+</script>
+
+</body>
+</html>
