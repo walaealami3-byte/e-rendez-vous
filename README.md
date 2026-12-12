@@ -121,14 +121,6 @@ e-rendez-vous/
 
 ---
 
-## Captures d'écran
-
-| Réservation (étape 2) | Tableau de bord secrétaire | Planning du médecin |
-|---|---|---|
-| ![Réservation](docs/screenshots/reservation.png) | ![Secrétaire](docs/screenshots/secretaire.png) | ![Médecin](docs/screenshots/medecin.png) |
-
----
-
 ## Limites et perspectives
 
 **Limites actuelles**
@@ -142,15 +134,3 @@ e-rendez-vous/
 - Interface d'administration (gestion des départements, spécialités et médecins)
 - Tableau de bord statistique pour la direction
 - Mise en production sécurisée (serveur dédié, HTTPS, sauvegardes)
-
----
-
-## Auteure et encadrement
-
-- **Réalisé par** : Walae Alami Chentoufi, élève ingénieure en Génie Informatique, École Nationale des Sciences Appliquées de Fès (ENSAF), Université Sidi Mohamed Ben Abdellah
-- **Encadrant au CHU** : M. Abiza El Mehdi
-- **Encadrant ENSAF** : M. [Nom]
-
-## Licence
-
-Projet académique réalisé dans le cadre d'un stage. Licence : `[à définir]`.
